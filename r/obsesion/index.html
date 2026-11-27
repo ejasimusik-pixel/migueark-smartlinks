@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OBSESIÓN — Osmariana ft. Migue Ark</title>
+  <meta name="description" content="Una reinterpretación en Bossa Nova de un clásico del vallenato colombiano." />
+  
+  <link rel="canonical" href="http://localhost:4100/r/obsesion" />
+  <meta property="og:type" content="music.song" />
+  <meta property="og:title" content="OBSESIÓN — Osmariana ft. Migue Ark" />
+  <meta property="og:description" content="Una reinterpretación en Bossa Nova." />
+  <meta property="og:url" content="http://localhost:4100/r/obsesion" />
+  <meta property="og:image" content="http://localhost:4100./assets/cover-1795809818619.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OBSESIÓN — Osmariana ft. Migue Ark" />
+  <meta name="twitter:description" content="Una reinterpretación en Bossa Nova." />
+  <meta name="twitter:image" content="http://localhost:4100./assets/cover-1795809818619.png" />
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #151210;
+      --fg: #F5EDE2;
+      --accent: #E8D5BD;
+      --font-title: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+    body {
+      background-image:
+        
+        radial-gradient(circle at 50% 18%, rgba(168, 102, 54, 0.16), transparent 56%);
+      background-size: cover;
+      background-position: center;
+    }
+    .page-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 0 42px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview-banner {
+      background: rgba(232, 213, 189, 0.14);
+      border-bottom: 1px solid rgba(232, 213, 189, 0.25);
+      color: var(--accent);
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+    }
+    .hero-section { position: relative; }
+    .hero-section--minimalist { padding: 14px 18px 2px; text-align: center; }
+    .mini-cover-wrap { display: flex; justify-content: center; margin-bottom: 8px; }
+    .mini-cover-img { object-fit: cover; box-shadow: 0 14px 32px rgba(0,0,0,0.48); border: 1px solid rgba(245,237,226,0.14); }
+    .song-title--compact { font-size: clamp(30px, 8vw, 40px) !important; }
+    .hero-section--split { padding: 20px 18px 4px; }
+    .split-card { display: flex; gap: 16px; align-items: center; padding: 14px; background: rgba(255,255,255,0.035); border: 1px solid rgba(245,237,226,0.12); }
+    .split-cover { width: 108px; height: 108px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
+    .split-info { min-width: 0; text-align: left; }
+    .split-info .audio-preview-wrap { justify-content: flex-start; margin-top: 10px; }
+    .song-title--split { font-size: 34px !important; line-height: 1 !important; margin-top: 4px !important; }
+    .eyebrow-wrap {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      padding: 20px 20px 10px;
+    }
+    .eyebrow-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: rgba(245, 237, 226, 0.72);
+    }
+    .eyebrow-top span {
+      height: 1px;
+      width: 48px;
+      background: linear-gradient(90deg, transparent, rgba(245, 237, 226, 0.45), transparent);
+    }
+    .eyebrow-top em { font-style: normal; }
+    .eyebrow-artists {
+      margin-top: 6px;
+      font-size: 13px;
+      letter-spacing: 0.3em;
+      font-weight: 500;
+      color: var(--fg);
+    }
+    .hero-visual {
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      margin-top: -64px;
+      padding-top: 80px;
+    }
+    .hero-visual--empty {
+      min-height: 240px;
+      margin-top: 0;
+      padding-top: 24px;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .hero-fade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(180deg, rgba(21,18,16,0.58) 0%, rgba(21,18,16,0.08) 28%, rgba(21,18,16,0.55) 70%, var(--bg) 100%);
+    }
+    .hero-text-overlay {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 0 20px 16px;
+      width: 100%;
+    }
+    .song-title {
+      font-family: var(--font-title);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(50px, 14vw, 72px);
+      line-height: 0.94;
+      letter-spacing: 0.04em;
+      margin: 0;
+      color: var(--fg);
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    }
+    .artists-credit {
+      margin: 10px 0 4px;
+      font-size: 13px;
+      letter-spacing: 0.28em;
+      color: rgba(245, 237, 226, 0.92);
+    }
+    .ft-italic {
+      font-family: var(--font-title);
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-transform: lowercase;
+    }
+    .song-subtitle {
+      margin: 2px 0 0;
+      font-family: var(--font-title);
+      font-style: italic;
+      font-size: 19px;
+      color: rgba(245, 237, 226, 0.85);
+    }
+    .song-desc {
+      margin: 8px auto 0;
+      max-width: 380px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: rgba(245, 237, 226, 0.68);
+    }
+    .videoclip-section {
+      padding: 8px 18px 0;
+    }
+    .video-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(245, 237, 226, 0.12);
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+    }
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0d0b0a;
+      overflow: hidden;
+    }
+    .video-thumb, .video-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .video-thumb--bw {
+      filter: grayscale(100%) contrast(1.06) brightness(0.92);
+    }
+    .audio-preview-wrap { margin-top: 14px; display: flex; justify-content: center; }
+    .audio-preview-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(245, 237, 226, 0.08);
+      border: 1px solid rgba(245, 237, 226, 0.24);
+      color: var(--fg);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .audio-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .video-thumb-placeholder {
+      background: radial-gradient(circle at 35% 35%, rgba(168,102,54,0.22), #0f0d0c 72%);
+    }
+    .video-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+      flex-wrap: wrap;
+    }
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #c8232c;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .badge-live--clean { background: rgba(21,18,16,0.82); border: 1px solid rgba(245,237,226,0.2); }
+    .badge-live .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fff;
+    }
+    .badge-sep { color: rgba(255,255,255,0.45); font-size: 12px; }
+    .badge-status {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(245,237,226,0.92);
+      text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+    }
+    .play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(245,237,226,0.55);
+      background: rgba(21, 18, 16, 0.56);
+      backdrop-filter: blur(6px);
+      color: var(--fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .play-btn:hover { transform: translate(-50%, -50%) scale(1.06); background: rgba(21,18,16,0.78); }
+    .play-btn--disabled { opacity: 0.45; cursor: default; }
+    .video-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(18, 15, 13, 0.9);
+      flex-wrap: wrap;
+    }
+    .video-meta-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .cal-icon { color: rgba(245,237,226,0.65); margin-top: 2px; flex-shrink: 0; }
+    .meta-kicker {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: rgba(245,237,226,0.65);
+    }
+    .meta-date { font-size: 13px; color: var(--fg); margin-top: 2px; }
+    .meta-date--muted { color: rgba(245,237,226,0.52); }
+    .countdown-inline { font-size: 11.5px; color: var(--accent); margin-top: 3px; letter-spacing: 0.05em; }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #181411;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      padding: 10px 15px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+    .cta-pill:hover { opacity: 0.9; }
+    .platforms-section { padding: 12px 18px 0; }
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    .section-divider span {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,237,226,0.22), transparent);
+    }
+    .section-divider h2 {
+      margin: 0;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      color: rgba(245,237,226,0.8);
+      white-space: nowrap;
+    }
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .platform-grid--grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .platform-grid--grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .platform-grid--stack { grid-template-columns: 1fr; }
+    .platform-grid--single { grid-template-columns: 1fr; }
+    .platform-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(245, 237, 226, 0.12);
+      color: var(--fg);
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .platform-size--compact .platform-card { padding: 9px 10px; }
+    .platform-size--compact .platform-kicker { font-size: 9.5px; }
+    .platform-size--compact .platform-name { font-size: 13px; }
+    .platform-size--large .platform-card { padding: 16px 16px; }
+    .platform-grid--grid-3 .platform-arrow { display: none; }
+    .platform-grid--grid-3 .platform-kicker { display: none; }
+    .platform-grid--grid-3 .platform-card { justify-content: center; padding: 9px 6px; }
+    .platform-grid--grid-3 .platform-left { gap: 6px; }
+    .platform-grid--grid-3 .platform-name { font-size: 11.5px; }
+    .platform-card--outline { background: transparent; border-color: rgba(245, 237, 226, 0.28); }
+    .platform-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(245, 237, 226, 0.26);
+    }
+    .platform-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .platform-kicker { font-size: 11px; color: rgba(245, 237, 226, 0.65); }
+    .platform-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .platform-arrow { font-size: 14px; color: rgba(245, 237, 226, 0.55); }
+    .apple-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #fa233b, #fb5c74);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (max-width: 340px) {
+      .platform-grid--grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    
+    
+    <header class="hero-section hero-section--minimalist">
+      <div class="mini-cover-wrap"><img src="./assets/cover-1795809818619.png" alt="OBSESIÓN — Osmariana ft. Migue Ark" class="mini-cover-img" style="width:132px;height:132px;object-position:50% 30%;border-radius:16px;" /></div>
+      <div class="mini-meta">
+              <h1 class="song-title song-title--compact">OBSESIÓN</h1>
+              <p class="artists-credit">MIGUE ARK <span class="ft-italic">ft.</span> OSMARIANA</p>
+              <p class="song-subtitle">Una reinterpretación en Bossa</p>
+            </div>
+      
+    </header>
+  
+
+      <section class="platforms-section" aria-label="Plataformas musicales">
+        <div class="section-divider">
+          <span></span>
+          <h2>ESCUCHA OBSESIÓN</h2>
+          <span></span>
+        </div>
+        <div class="platform-grid platform-grid--grid-2 platform-size--compact ">
+          
+                <a href="https://open.spotify.com/intl-es/track/7m0yyC9keW2hmjnWDstDYs?si=6584782126044efb" target="_blank" rel="noopener noreferrer"
+                   class="platform-card  track-click"
+                   data-provider="spotify"
+                   style="border-radius:999px;">
+                  <div class="platform-left">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.52 17.34c-.24.36-.66.48-1.02.24-2.82-1.74-6.36-2.1-10.56-1.14-.42.12-.78-.18-.9-.54-.12-.42.18-.78.54-.9 4.56-1.02 8.52-.6 11.64 1.32.42.18.48.66.3 1.02zm1.44-3.3c-.3.42-.84.6-1.26.3-3.24-1.98-8.16-2.58-11.94-1.38-.48.12-.99-.12-1.11-.6-.12-.48.12-.99.6-1.11 4.38-1.32 9.78-.66 13.5 1.62.36.18.54.78.21 1.17zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.3c-.6.18-1.2-.18-1.38-.72-.18-.6.18-1.2.72-1.38 4.26-1.26 11.28-1.02 15.72 1.62.54.3.72 1.02.42 1.56-.3.42-.96.6-1.56.3z"/></svg>
+                    <div>
+                      <div class="platform-kicker">Escuchar en</div>
+                      <div class="platform-name">Spotify</div>
+                    </div>
+                  </div>
+                  <span class="platform-arrow" aria-hidden="true">↗</span>
+                </a>
+              
+                <a href="https://music.apple.com/us/song/obsesi%C3%B3n/6838677381" target="_blank" rel="noopener noreferrer"
+                   class="platform-card  track-click"
+                   data-provider="apple_music"
+                   style="border-radius:999px;">
+                  <div class="platform-left">
+                    <span class="apple-badge"><svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M18 3v12.5a3.5 3.5 0 1 1-2-3.16V7.5l-7 1.75v8.25a3.5 3.5 0 1 1-2-3.16V5l11-2z"/></svg></span>
+                    <div>
+                      <div class="platform-kicker">Escuchar en</div>
+                      <div class="platform-name">Apple Music</div>
+                    </div>
+                  </div>
+                  <span class="platform-arrow" aria-hidden="true">↗</span>
+                </a>
+              
+                <a href="https://music.youtube.com/watch?v=7YX7VX_locY&amp;drli=1" target="_blank" rel="noopener noreferrer"
+                   class="platform-card  track-click"
+                   data-provider="youtube"
+                   style="border-radius:999px;">
+                  <div class="platform-left">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+                    <div>
+                      <div class="platform-kicker">Ver en</div>
+                      <div class="platform-name">YouTube</div>
+                    </div>
+                  </div>
+                  <span class="platform-arrow" aria-hidden="true">↗</span>
+                </a>
+              
+        </div>
+      </section>
+    
+
+      <section class="videoclip-section" aria-label="Videoclip en YouTube">
+        <div class="video-card" style="border-radius:16px;">
+          <div class="video-frame" id="video-frame">
+            <video src="./assets/video_preview-1795809531878.mp4" poster="./assets/cover-1795809818619.png" class="video-thumb video-thumb--bw" autoplay muted loop playsinline></video>
+            <div class="video-overlay-top">
+              <span class="badge-live ">
+                <span class="dot"></span>ESTRENO DEL VIDEOCLIP
+              </span>
+              <span class="badge-sep">|</span>
+              <span class="badge-status">PRÓXIMAMENTE</span>
+            </div>
+            
+          </div>
+
+          <div class="video-meta-row">
+            <div class="video-meta-left">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" class="cal-icon">
+                <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <div>
+                <div class="meta-kicker">ESTRENO EN YOUTUBE</div>
+                <div class="meta-date meta-date--muted">Fecha por anunciar</div>
+                
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+    
+  </main>
+  <script>
+    (function() {
+      var isPreview = false;
+      var slug = "obsesion";
+      if (!isPreview) {
+        try {
+          fetch('/api/public/smartlinks/' + encodeURIComponent(slug) + '/track', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ event_type: 'page_view', referrer: document.referrer || '' }),
+            keepalive: true
+          }).catch(function(){});
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.track-click').forEach(function(el) {
+        el.addEventListener('click', function() {
+          if (isPreview) return;
+          var provider = el.getAttribute('data-provider');
+          if (!provider) return;
+          var eventType = 'click_' + provider;
+          try {
+            if (navigator.sendBeacon) {
+              var blob = new Blob([JSON.stringify({ event_type: eventType, referrer: document.referrer || '' })], { type: 'application/json' });
+              navigator.sendBeacon('/api/public/smartlinks/' + encodeURIComponent(slug) + '/track', blob);
+            } else {
+              fetch('/api/public/smartlinks/' + encodeURIComponent(slug) + '/track', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ event_type: eventType }),
+                keepalive: true
+              }).catch(function(){});
+            }
+          } catch (e) {}
+        });
+      });
+
+      var embedBtn = document.getElementById('embed-play-btn');
+      var ytId = "";
+      if (embedBtn && ytId) {
+        embedBtn.addEventListener('click', function() {
+          var frame = document.getElementById('video-frame');
+          if (!frame) return;
+          if (!isPreview) {
+            fetch('/api/public/smartlinks/' + encodeURIComponent(slug) + '/track', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ event_type: 'click_youtube' }),
+              keepalive: true
+            }).catch(function(){});
+          }
+          frame.innerHTML = '<iframe width="100%" height="100%" src="https://www.youtube.com/embed/' + ytId + '?rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;"></iframe>';
+        });
+      }
+
+      var cd = document.getElementById('countdown-timer');
+      if (cd) {
+        var target = Number(cd.getAttribute('data-target') || 0);
+        function tick() {
+          var diff = target - Date.now();
+          if (diff <= 0) {
+            cd.textContent = '¡Estreno en curso!';
+            return;
+          }
+          var d = Math.floor(diff / 86400000);
+          var h = Math.floor((diff % 86400000) / 3600000);
+          var m = Math.floor((diff % 3600000) / 60000);
+          cd.textContent = 'Faltan ' + (d > 0 ? d + 'd ' : '') + h + 'h ' + m + 'm';
+        }
+        tick();
+        setInterval(tick, 30000);
+      }
+
+      var audioBtn = document.getElementById('audio-preview-btn');
+      var audioEl = document.getElementById('audio-preview-el');
+      var audioTxt = document.getElementById('audio-preview-text');
+      if (audioBtn && audioEl && audioTxt) {
+        var baseLabel = audioTxt.textContent;
+        audioBtn.addEventListener('click', function() {
+          if (audioEl.paused) {
+            audioEl.play().catch(function(){});
+            audioTxt.textContent = 'Pausar adelanto';
+          } else {
+            audioEl.pause();
+            audioTxt.textContent = baseLabel;
+          }
+        });
+        audioEl.addEventListener('ended', function() {
+          audioTxt.textContent = baseLabel;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
